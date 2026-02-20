@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Meritocracia e Reajuste Salarial </title>
+    <style>
+        body { font-family: Arial; display: flex; gap: 40px;}
+        .box { border: 5px solid; padding: 20px; width: 250px;}
+    </style>
+</head>
+<body>
+    <div class="box">
+
+        <h1>Formulário</h1>
+
+        <label>Digite seu nome:</label>
+        <input type="text" id="nome"><br><br>
+
+        <label>Escolha o seu cargo:</label>
+        <select id="cargo">
+            <option value="Aprendiz">Aprendiz</option>
+            <option value="Analista">Analista de TI</option>
+            <option value="Gerente">Gerente de TI</option>
+            <option value="Diretor">Diretor de TI</option>
+        </select><br><br>
+
+        <label>Digite seu salário:</label>
+        <input type="number" id="dinheiro"><br><br>
+
+        <label>Carga horaria:</label>
+        <input type="number" id="horario"><br><br>
+
+        <button onclick="gerarMnsagem()">Gerar Informações</button><br><br>
+    </div>
+
+    <div class="box">
+        <h2>Resultado</h2>
+        <div id="resultado"> 
+        </div>
+        <script>
+            function gerarMnsagem(){
+
+            const nome = document.getElementById("nome").value;
+
+            const arquivo = document.getElementById("cargo").value;
+
+            const hora = document.getElementById("horario").value;
+
+            const salario = document.getElementById("dinheiro").value;
+
+            const salario1 = salario * 1
+
+            const salario2 = salario * 1.10
+
+            const salario3 = salario * 1.15
+
+            const salario4 = salario * 1.20
+
+            const mans1 = `${nome} não pode ganhar aumento por que ainda está na experiencia. O aumento do ${salario1} não aumentará por estar na experiencia.`;
+
+            const mans2 = `${nome} 
+            O aumento do ${salario} foi para ${salario2.toFixed(2)}`;
+
+            const mans3 = `${nome} 
+            O aumento do ${salario} foi para ${salario3.toFixed(2)}`;
+
+            const mans4 = `${nome} 
+            O aumento do ${salario} foi para ${salario4.toFixed(2)}`;
+            
+
+            if(hora > 9) {
+                if(arquivo === "Aprendiz"){
+                    document.getElementById("resultado").innerHTML = 
+                    mans1
+                }else if(arquivo === "Analista"){
+                    document.getElementById("resultado").innerHTML = 
+                    mans2
+                }
+                else if(arquivo === "Gerente"){
+                    document.getElementById("resultado").innerHTML = 
+                    mans3
+                }
+                else if(arquivo === "Diretor"){
+                    document.getElementById("resultado").innerHTML = 
+                    mans4
+                }
+            } else{
+                alert("Erro no aumento, visite o RH.");
+                return;
+            }
+
+        }
+        </script>
+    </div>
+    
+</body>
+</html>
